@@ -1,0 +1,43 @@
+<div class="container" style="padding: 20px; font-family: Arial, sans-serif;">
+  <h2>{{ statement }}</h2>
+
+  <!-- Input Section -->
+  <div class="form-container" style="margin-bottom: 20px; border: 1px solid #ccc; padding: 15px; border-radius: 8px;">
+    <p>Roll No: <input [(ngModel)]="rollNo" type="text" placeholder="Enter Roll Number"></p>
+    <p>Name: <input [(ngModel)]="name" type="text" placeholder="Enter Student Name"></p>
+   
+    <p>Marks (out of 100): <input [(ngModel)]="marks" type="number" placeholder="Enter Marks"></p>
+    
+    <button (click)="addRecord()" style="padding: 8px 15px; cursor: pointer; background-color: #28a745; color: white; border: none; border-radius: 4px;">
+      Submit
+    </button>
+  </div>
+
+  <!-- Results Table -->
+  <div *ngIf="records.length > 0">
+    <h3>Student Records</h3>
+    <table border="1" style="width: 100%; border-collapse: collapse; text-align: left;">
+      <thead style="background-color: #f2f2f2;">
+        <tr>
+          <th style="padding: 10px;">Roll No</th>
+          <th style="padding: 10px;">Name</th>
+          <th style="padding: 10px;">Marks</th>
+          <th style="padding: 10px;">Grade</th>
+          <th style="padding: 10px;">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let r of records">
+          <td style="padding: 10px;">{{ r.rollNo }}</td>
+          <td style="padding: 10px;">{{ r.name }}</td>
+          <td style="padding: 10px;">{{ r.marks }}</td>
+          <td style="padding: 10px;">{{ r.grade }}</td>
+          <td style="padding: 10px; font-weight: bold;" 
+              [style.color]="r.status === 'PASS' ? 'green' : 'red'">
+            {{ r.status }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
